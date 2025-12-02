@@ -7,10 +7,11 @@
          <VerticalStackLayout 
              Spacing="25" Padding="30,0" VerticalOptions="Center">
              
-             <Label x:Name="lblDisplay" Text="3 Minutes Left" Padding="0,60" HorizontalOptions="Center" FontSize="Title" /> 
-             <Button x:Name="btnTake5" Text="Take 5" />
-             <Button x:Name="btnTake10" Text="Take 10" />
-             <Button x:Name="btnTake15" Text="Take 15" />
+             <Label x:Name="lblDisplay" Text="00:00" Padding="0,60" HorizontalOptions="Center" FontSize="Title" />
+             
+             <Button x:Name="btnTake5" Text="Take 5" Clicked="BtnTake5_OnClicked"/>
+             <Button x:Name="btnTake10" Text="Take 10" Clicked="BtnTake10_OnClicked" />
+             <Button x:Name="btnTake15" Text="Take 15" Clicked="BtnTake15_OnClicked" />
              
          </VerticalStackLayout>
     </ScrollView>

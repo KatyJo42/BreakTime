@@ -1,29 +1,34 @@
-﻿namespace BreakTime;
+﻿using BreakTime.Custom;
+
+namespace BreakTime;
 
 public partial class MainPage : ContentPage
+
 {
-    private bool isOn = true;
+    private TimerLogic oTimerLogic;
+    private bool isRunning = true;
     private int count = 0;
 
     public MainPage()
     {
         InitializeComponent();
-        Title = "Break Time";
+        oTimerLogic = new TimerLogic();
 
-        Dispatcher.StartTimer(TimeSpan.FromSeconds(1),() =>
+
+        Dispatcher.StartTimer(TimeSpan.FromSeconds(1), () =>
         {
-            count++;
-            if (count > 30)
+            count--;
+            if (count < 30)
             {
                 lblDisplay.Text = "Time is UP!!!";
-                if (isOn)
+                if (isRunning)
                 {
-                    isOn = false;
+                    isRunning = false;
                     ftmMain.Background = Colors.Red;
                 }
                 else
                 {
-                    isOn = true;
+                    isRunning = true;
                     ftmMain.Background = Colors.White;
                 }
             }
@@ -32,15 +37,34 @@ public partial class MainPage : ContentPage
         });
     }
 
-    private void OnCounterClicked(object sender, EventArgs e)
+
+    private void BtnTake5_OnClicked(object sender, EventArgs e)
     {
-        count++;
+        btnTake5.IsEnabled = true;
+        isRunning = true;
 
-        if (count == 1)
-            CounterBtn.Text = $"Clicked {count} time";
-        else
-            CounterBtn.Text = $"Clicked {count} times";
+        Dispatcher.StartTimer(TimeSpan.FromSeconds(1), () =>
+        {
+            if (isRunning)
+            {
+                oTimerLogic.SetTickCount();
+                lblDisplay.Text = oTimerLogic.GetFormattedString();
+            }
+            return isRunning;
+            
+        } );
+    }
+    
 
-        SemanticScreenReader.Announce(CounterBtn.Text);
+private void BtnTake10_OnClicked(object sender, EventArgs e)
+    {
+        btnTake10.IsEnabled = true;
+        isRunning = true;
+    }
+
+    private void BtnTake15_OnClicked(object sender, EventArgs e)
+    {
+        btnTake15.IsEnabled = true;
+        isRunning = true;
     }
 }
